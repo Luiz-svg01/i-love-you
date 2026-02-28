@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Você ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffb6c1, #ffc0cb, #111);
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* Corações */
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+
+/* Morcegos */
+.bat {
+    position: fixed;
+    font-size: 18px;
+    color: #000;
+    animation: fly 10s linear infinite;
+}
+@keyframes fly {
+    0% { transform: translateX(-10vw) translateY(10vh); }
+    100% { transform: translateX(110vw) translateY(40vh); }
+}
+
+header {
+    text-align: center;
+    padding: 40px 20px;
+    background: rgba(0,0,0,0.5);
+    border-bottom: 3px solid #ff69b4;
+}
+
+header h1 {
+    font-size: 2.5em;
+    color: #ff69b4;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.bloco {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 40px;
+    background: rgba(0,0,0,0.5);
+    padding: 20px;
+    border-radius: 15px;
+    flex-wrap: wrap;
+    box-shadow: 0 0 15px rgba(255,105,180,0.5);
+}
+
+.bloco img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 3px solid #ff69b4;
+}
+
+.frase {
+    font-size: 26px;
+    font-weight: bold;
+    max-width: 500px;
+    line-height: 1.5;
+}
+
+/* Botão */
+.botao {
+    display: block;
+    margin: 40px auto;
+    padding: 15px 30px;
+    font-size: 20px;
+    background: #ff69b4;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255,105,180,0.7);
+}
+
+.botao:hover {
+    transform: scale(1.05);
+}
+
+/* Surpresa escondida */
+.surpresa {
+    display: none;
+    text-align: center;
+    margin-top: 40px;
+    background: rgba(0,0,0,0.6);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(255,105,180,0.6);
+}
+
+.surpresa img {
+    width: 250px;
+    border-radius: 15px;
+    border: 3px solid #ff69b4;
+    margin-bottom: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.6);
+    font-size: 18px;
+    color: #ff69b4;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Para você, meu amor 🖤🎀</h1>
+    <p>Metade fofo, metade protetor... igual meu amor por você.</p>
+</header>
+
+<div class="container">
+
+    <div class="bloco">
+        <img src="https://i.imgur.com/rextxU6.jpeg">
+        <div class="frase">
+            Eu te amo muito, mais do que às vezes eu consigo demonstrar.  
+            Você é minha paz nos dias difíceis, meu conforto quando tudo parece pesado e a pessoa que deixa qualquer momento melhor só por estar comigo.
+        </div>
+    </div>
+
+    <div class="bloco">
+        <img src="https://i.imgur.com/eaObjOH.jpeg">
+        <div class="frase">
+            Desculpa quando eu te estresso ou quando não sei lidar direito com as coisas.  
+            Nunca é por maldade, eu só erro tentando acertar, mas todos os dias eu quero ser melhor por você.
+        </div>
+    </div>
+
+    <div class="bloco">
+        <img src="https://i.imgur.com/QyQmw7Z.jpeg">
+        <div class="frase">
+            Você é a melhor coisa que aconteceu na minha vida.  
+            Desde que você chegou, tudo ficou mais leve, mais bonito e mais cheio de sentido.
+        </div>
+    </div>
+
+    <div class="bloco">
+        <img src="https://i.imgur.com/CmGJPRK.jpeg">
+        <div class="frase">
+            Eu prometo continuar melhorando por você, por nós e pelo nosso futuro.  
+            Porque você merece o melhor de mim, sempre.
+        </div>
+    </div>
+
+    <!-- BOTÃO -->
+    <button class="botao" onclick="mostrarSurpresa()">Ver mais ❤️</button>
+
+    <!-- SURPRESA -->
+    <div class="surpresa" id="surpresa">
+        <img src="https://i.imgur.com/CgwO2VX.jpeg">
+        <div class="frase">
+            sei que essa criança não teria muito orgulho doq ela se tornou, mais sei que ela teria orgulho da princesa que ela conquistou pra ficar ao seu lado
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    Seu herói 🦇 que te ama 🎀
+</footer>
+
+<script>
+function mostrarSurpresa() {
+    document.getElementById("surpresa").style.display = "block";
+}
+
+/* Corações */
+function criarCoracao() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+}
+setInterval(criarCoracao, 400);
+
+/* Morcegos */
+function criarMorcego() {
+    const bat = document.createElement("div");
+    bat.classList.add("bat");
+    bat.innerHTML = "🦇";
+    bat.style.top = Math.random() * 60 + "vh";
+    document.body.appendChild(bat);
+    setTimeout(() => bat.remove(), 10000);
+}
+setInterval(criarMorcego, 3000);
+</script>
+
+</body>
+</html>
